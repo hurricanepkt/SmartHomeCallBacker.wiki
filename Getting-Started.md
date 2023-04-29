@@ -38,9 +38,32 @@ services:
         environment: 
             CustomString : "EnvironmentVariablesSetCorrectly"
             MaxFailures : 15,
-            CleanupAggressiveness : "AllComplete"
+            CleanupAggressiveness : "None"
             ServiceFrequency: 5
             DataBaseType:  FileSystem
         volumes:
             - /AppData/SmartHomeCallBacker:/Data
 ```
+
+### 4.  Go to the swagger page and give it a try
+_Using settings from above it is  http://<<docker_server_ip>>:8083/swagger/index.html_
+
+Post to the callbacks url.
+
+In order to pass form or Json Data you need need to base64 encode it You can use a tool such as [DevToys](https://devtoys.app/) if you dont have one. 
+<img width="1124" alt="image" src="https://user-images.githubusercontent.com/161399/235313959-9b7886ac-128d-4323-a408-027aba7cd096.png">
+
+### Optional: Make Rest Sensor for Callbacks
+
+You can get more info : [https://www.home-assistant.io/integrations/sensor.rest/](https://www.home-assistant.io/integrations/sensor.rest/)
+
+```yaml
+
+- platform: rest
+  resource: http://<<docker_server_ip>>:8083/callbacks/homeassistant
+  name: Callbacks
+  value_template: "{{ value_json.count }}"
+  json_attributes:
+    - incompleteCallbacks
+```
+<img width="699" alt="image" src="https://user-images.githubusercontent.com/161399/235315186-62eb7e1f-52fb-43ad-a81c-95127172beba.png">
