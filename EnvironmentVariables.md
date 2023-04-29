@@ -1,18 +1,3 @@
----
-layout: page
-title: "Environment Variables"
-description: "What envrionment variables"
-date: 2023-04-29 17:00
-sidebar: true
-comments: false
-sharing: true
-footer: true
----
-
-
-
-
-
 Looking from the Getting Started Guide
 
 ```yaml
