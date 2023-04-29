@@ -40,7 +40,12 @@ CallbackCreate_Dto:
         description: Form Data to post to URL (Base 64 Encoded) overriden by json
         nullable: true
         example: ''
-    additionalProperties: false
+
+    cleanupOthers:
+        type: bool
+        description: Should this remove all not completed with the same Json and Form Data? a.k.a. cleanup Others
+        nullable: true
+        example: false
 ```
 
 
