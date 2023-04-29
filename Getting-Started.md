@@ -88,3 +88,48 @@ data:
   secondsFromNow: 5
   json: '{"service":"light.toggle","entity_id":"<<entity_id_of_a_light>>"}'
 ```
+
+### 7. Sample Automation
+
+```yaml
+alias: Bathroom
+description: ""
+trigger:
+  - platform: state
+    entity_id:
+      - binary_sensor.motionbathroom_occupancy
+    to: "on"
+    id: Detected
+    from: "off"
+  - platform: state
+    entity_id:
+      - binary_sensor.motionbathroom_occupancy
+    from: "on"
+    to: "off"
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 10
+    id: Clear
+condition: []
+action:
+  - if:
+      - condition: trigger
+        id: Detected
+    then:
+      - service: light.turn_on
+        data: {}
+        target:
+          entity_id: light.bathroom_lights_group
+  - if:
+      - condition: trigger
+        id: Clear
+    then:
+      - service: rest_command.smart_home_call_backer
+        data:
+          secondsFromNow: 300
+          json: >-
+            {"service":"light.turn_off","entity_id":"light.bathroom_lights_group"}
+        alias: Turn off Light in 5 minutes
+mode: single
+```
