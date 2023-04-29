@@ -67,3 +67,24 @@ You can get more info : [https://www.home-assistant.io/integrations/sensor.rest/
     - incompleteCallbacks
 ```
 <img width="699" alt="image" src="https://user-images.githubusercontent.com/161399/235315186-62eb7e1f-52fb-43ad-a81c-95127172beba.png">
+
+
+### 5. Create a Rest Command service
+_Rest command info [https://www.home-assistant.io/integrations/rest_command/](https://www.home-assistant.io/integrations/rest_command/)
+```yaml
+rest_command:
+smart_home_call_backer:
+    url: http://<<docker_server_ip>>:8083/callbacks
+    method: POST
+    content_type:  'application/json'
+    payload: '{"url":"http://<<homeassistant_url>>:8123/api/webhook/webhooktester","secondsFromNow":{{secondsFromNow}},"method":"POST","json":"{{json | base64_encode }}"}'
+```
+
+### 6. Test the Rest Command Service
+_use [Developer Tools Services](https://my.home-assistant.io/redirect/developer_services/)_
+```yaml
+service: rest_command.smart_home_call_backer
+data:
+  secondsFromNow: 5
+  json: '{"service":"light.toggle","entity_id":"<<entity_id_of_a_light>>"}'
+```
