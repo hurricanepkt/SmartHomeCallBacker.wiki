@@ -133,3 +133,5 @@ action:
         alias: Turn off Light in 5 minutes
 mode: single
 ```
+
+<img width="526" alt="image" src="https://user-images.githubusercontent.com/161399/235324604-13a05eba-b05a-4eec-8ba0-e6952e8bb45e.png">
