@@ -77,7 +77,7 @@ smart_home_call_backer:
     url: http://<<docker_server_ip>>:8083/callbacks
     method: POST
     content_type:  'application/json'
-    payload: '{"url":"http://<<homeassistant_url>>:8123/api/webhook/webhooktester","secondsFromNow":{{secondsFromNow}},"method":"POST","json":"{{json | base64_encode }}"}'
+    payload: '{"url":"http://<<homeassistant_url>>:8123/api/webhook/webhooktester","secondsFromNow":{{secondsFromNow}},"method":"POST","json":"{{json | base64_encode }}","cleanupOthers":"false"}'
 ```
 
 ### 6. Test the Rest Command Service
