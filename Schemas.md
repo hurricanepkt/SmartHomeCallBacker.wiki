@@ -1,7 +1,5 @@
 
-# Schemas
-
-## CallbackCreate_Dto
+# CallbackCreate_Dto
 
 _Used at POST /callbacks_ 
 ```yaml
